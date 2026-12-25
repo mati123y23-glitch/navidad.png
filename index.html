@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Navidad para ti ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(150deg, #071d16, #174b35, #071d16);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  padding: 25px 15px;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+  z-index: 5;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffe1a0;
+  font-size: 35px;
+  margin: 15px 0;
+  text-shadow: 0 0 15px #dcae50;
+}
+
+.subtitle {
+  color: #f5d9a0;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.portada {
+  width: 100%;
+  border-radius: 20px;
+  border: 2px solid #e5c477;
+  box-shadow: 0 0 25px #b88b3c55;
+  animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  background: #ffffff12;
+  border: 1px solid #d9b96c;
+  border-radius: 22px;
+  padding: 25px 20px;
+  margin-top: 22px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px #0003;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+button {
+  background: linear-gradient(45deg, #c7953e, #ffe5a0);
+  border: none;
+  padding: 14px 24px;
+  border-radius: 30px;
+  color: #36220b;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #ffda8a;
+}
+
+#mensaje {
+  display: none;
+  margin-top: 25px;
+  animation: aparecer 1s ease;
+}
+
+.corazon {
+  font-size: 40px;
+  animation: latir 1s infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes latir {
+  50% { transform: scale(1.2); }
+}
+
+.dorado {
+  color: #ffe1a0;
+  margin-bottom: 15px;
+}
+
+footer {
+  margin: 25px 0 10px;
+  color: #e8d3a4;
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="subtitle">
+    ✨ UNA PEQUEÑA SORPRESA PARA TI ✨
+  </div>
+
+  <h1>¡Feliz Navidad! 🎄</h1>
+
+  <!-- PORTADA NAVIDEÑA -->
+  <img
+    src="navidad.png"
+    class="portada"
+    alt="Una tarjeta especial de Navidad"
+  >
+
+  <div class="card">
+
+    <p>
+      En esta Navidad quería regalarte
+      unas pequeñas palabras y recordarte
+      lo especial que eres. ❤️
+    </p>
+
+    <button onclick="abrir()">
+      🎁 Abrir mi sorpresa
+    </button>
+
+    <div id="mensaje">
+
+      <div class="corazon">❤️</div>
+
+      <h2 class="dorado">
+        Algo que quiero decirte...
+      </h2>
+
+      <p>
+        Espero que esta Navidad esté llena
+        de alegría, sonrisas y momentos
+        inolvidables para ti.
+        <br><br>
+
+        Quiero que sepas que eres una
+        persona muy especial y que me
+        alegra mucho haberte conocido.
+        <br><br>
+
+        No sé si te lo digo lo suficiente,
+        pero tienes algo que hace que
+        hasta los días más normales
+        sean un poquito más bonitos.
+        <br><br>
+
+        Espero que nunca pierdas esa
+        bonita forma de ser y que la vida
+        te regale muchísimas razones
+        para sonreír.
+        <br><br>
+
+        Gracias por existir y por ser tú.
+        ¡Te deseo una Navidad maravillosa!
+        ❤️🎄
+      </p>
+
+      <button onclick="cerrar()">
+        💌 Volver al inicio
+      </button>
+
+    </div>
+
+  </div>
+
+  <footer>
+    Hecho con mucho cariño ❤️
+    <br>
+    Feliz Navidad ✨
+  </footer>
+
+</div>
+
+<script>
+
+// Nieve animada
+for (let i = 0; i < 55; i++) {
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 15) + "px";
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+
+  document.body.appendChild(snow);
+}
+
+// Abrir mensaje
+function abrir() {
+  document.getElementById("mensaje").style.display = "block";
+  document.getElementById("mensaje").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+}
+
+// Cerrar mensaje
+function cerrar() {
+  document.getElementById("mensaje").style.display = "none";
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
